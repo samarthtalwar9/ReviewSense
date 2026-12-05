@@ -3,481 +3,325 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1B33" />
+  <meta name="description" content="ReviewSense — classify customer reviews as Positive, Neutral or Negative with a TF-IDF + Logistic Regression model." />
   <title>ReviewSense — AI Sentiment Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- AMBIENT BACKGROUND                         -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="bg-canvas">
-    <div class="aurora aurora-1"></div>
-    <div class="aurora aurora-2"></div>
-    <div class="aurora aurora-3"></div>
-    <canvas id="particle-canvas"></canvas>
-  </div>
+  <!-- ───────── SVG ICON SPRITE ───────── -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 3 27 9.5v13L16 29 5 22.5v-13L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 9.5 16 16l11-6.5M16 16v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" opacity=".55"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" opacity=".55"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 3v3M17.5 4.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4.5V11h-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 14.2c1 1.4 2.4 2.1 4 2.1s3-.7 4-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="9.8" r="1.1" fill="currentColor"/><circle cx="15" cy="9.8" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-meh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 15.2h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="9.8" r="1.1" fill="currentColor"/><circle cx="15" cy="9.8" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-frown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 16.2c1-1.4 2.4-2.1 4-2.1s3 .7 4 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="9.8" r="1.1" fill="currentColor"/><circle cx="15" cy="9.8" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6.5 5h11L20 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18v-4.5Zm0 0h4.5l1 2h5l1-2H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l9-11h-6.2L13 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
 
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- FUTURISTIC AI PROCESSING OVERLAY           -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="ai-loading-overlay" id="aiLoadingOverlay">
-    <div class="ai-loading-content">
-      <div class="neural-pulse-container">
-        <div class="pulse-ring ring-1"></div>
-        <div class="pulse-ring ring-2"></div>
-        <div class="pulse-ring ring-3"></div>
-        <div class="neural-node">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2L2 7L12 12L22 7L12 2Z" />
-            <path d="M2 17L12 22L22 17" />
-            <path d="M2 12L12 17L22 12" />
-          </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+
+    <!-- ═════════ SIDEBAR (desktop + tablet) ═════════ -->
+    <aside class="sidebar" aria-label="Primary">
+      <a class="brand" href="#/dashboard" aria-label="ReviewSense home">
+        <span class="brand-mark"><svg width="26" height="26"><use href="#i-logo" /></svg></span>
+        <span class="brand-name">ReviewSense</span>
+      </a>
+
+      <nav class="side-nav">
+        <a class="nav-link" href="#/dashboard" data-nav="dashboard"><svg><use href="#i-grid" /></svg><span>Dashboard</span></a>
+        <a class="nav-link" href="#/analyze" data-nav="analyze"><svg><use href="#i-spark" /></svg><span>Analyzer</span></a>
+        <a class="nav-link" href="#/analytics" data-nav="analytics"><svg><use href="#i-chart" /></svg><span>Analytics</span></a>
+        <a class="nav-link" href="#/history" data-nav="history"><svg><use href="#i-clock" /></svg><span>History</span><em class="nav-count" id="navCount" hidden>0</em></a>
+        <a class="nav-link" href="#/settings" data-nav="settings"><svg><use href="#i-gear" /></svg><span>Settings</span></a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="model-card">
+          <div class="model-card-top"><span class="status-dot" data-status="checking" id="sideStatusDot"></span><strong id="sideStatusText">Checking API…</strong></div>
+          <p>TF-IDF + Logistic Regression</p>
+        </div>
+        <div class="user-chip">
+          <span class="avatar">ST</span>
+          <span class="user-meta"><strong>Samarth Talwar</strong><small>Project owner</small></span>
         </div>
       </div>
-      <div class="ai-loading-text-wrap">
-        <span class="ai-loading-text">AI analyzing review</span>
-        <span class="loading-dots">
-          <span>.</span><span>.</span><span>.</span>
-        </span>
-      </div>
-      <div class="ai-loading-subtitle">Processing neural networks & mapping semantic weights...</div>
+    </aside>
+
+    <div class="shell">
+
+      <!-- Mobile top bar -->
+      <header class="mobile-bar">
+        <a class="brand brand-sm" href="#/dashboard" aria-label="ReviewSense home">
+          <span class="brand-mark"><svg width="22" height="22"><use href="#i-logo" /></svg></span>
+          <span class="brand-name">ReviewSense</span>
+        </a>
+        <span class="status-pill" data-status="checking" id="mobileStatus"><span class="status-dot" data-status="checking"></span><span class="status-label">Checking</span></span>
+      </header>
+
+      <main id="main" tabindex="-1">
+
+        <!-- ═════════ DASHBOARD ═════════ -->
+        <section class="view" data-view="dashboard" aria-labelledby="t-dashboard">
+          <header class="view-head">
+            <div>
+              <h1 id="t-dashboard">ReviewSense Dashboard</h1>
+              <p class="lead" id="dashLead">Sentiment from the reviews you've analyzed in this browser.</p>
+            </div>
+            <div class="head-actions">
+              <span class="status-pill" data-status="checking" id="dashStatus"><span class="status-dot" data-status="checking"></span><span class="status-label">Checking API</span></span>
+              <a class="btn btn-primary" href="#/analyze"><svg><use href="#i-spark" /></svg>Analyze a review</a>
+            </div>
+          </header>
+
+          <h2 class="section-label">Overview</h2>
+          <div class="stat-grid" id="statGrid"></div>
+
+          <div class="dash-grid">
+            <article class="card feed-card">
+              <header class="card-head">
+                <div><h2>Recent analysis feed</h2><p class="muted">Your latest predictions from the model</p></div>
+                <a class="link-arrow" href="#/history">View all <svg><use href="#i-arrow" /></svg></a>
+              </header>
+              <ul class="feed" id="feedList"></ul>
+            </article>
+
+            <div class="dash-side">
+              <article class="card">
+                <header class="card-head"><div><h2>Sentiment mix</h2><p class="muted">All analyses</p></div></header>
+                <div id="dashDonut"></div>
+              </article>
+              <article class="card">
+                <header class="card-head"><div><h2>Last 14 days</h2><p class="muted">Reviews per day</p></div></header>
+                <div id="dashBars"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ ANALYZER ═════════ -->
+        <section class="view" data-view="analyze" aria-labelledby="t-analyze" hidden>
+          <header class="view-head">
+            <div>
+              <h1 id="t-analyze">Review analyzer</h1>
+              <p class="lead">Paste a customer review and the model predicts its sentiment with a confidence score.</p>
+            </div>
+          </header>
+
+          <div class="analyze-grid">
+            <article class="card input-card">
+              <header class="card-head"><div><h2>Your review</h2><p class="muted">Up to 1,000 characters</p></div></header>
+
+              <label class="sr-only" for="reviewInput">Review text</label>
+              <div class="textarea-wrap" id="taWrap">
+                <textarea id="reviewInput" maxlength="1000" rows="7" placeholder="Paste or type a review here…"></textarea>
+              </div>
+              <div class="ta-foot">
+                <span class="muted"><span id="charCount">0</span> / 1000 · <span id="wordCount">0</span> words</span>
+                <span class="muted hide-sm">Ctrl / ⌘ + Enter to analyze</span>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-primary btn-lg" id="analyzeBtn" type="button">
+                  <span class="btn-label"><svg><use href="#i-spark" /></svg>Analyze sentiment</span>
+                  <span class="btn-busy" aria-hidden="true"><span class="spinner"></span>Analyzing…</span>
+                </button>
+                <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+              </div>
+
+              <div class="samples">
+                <h3>Sample reviews</h3>
+                <div class="sample-list" id="sampleList"></div>
+              </div>
+            </article>
+
+            <article class="card result-card" id="resultCard" aria-live="polite" aria-busy="false">
+              <div id="resultBody"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ═════════ ANALYTICS ═════════ -->
+        <section class="view" data-view="analytics" aria-labelledby="t-analytics" hidden>
+          <header class="view-head">
+            <div>
+              <h1 id="t-analytics">Analytics</h1>
+              <p class="lead">Distribution and trends computed from your saved analyses.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Date range" id="rangeSeg">
+              <button type="button" data-range="7" class="on">7 days</button>
+              <button type="button" data-range="30">30 days</button>
+              <button type="button" data-range="0">All time</button>
+            </div>
+          </header>
+
+          <div id="analyticsBody"></div>
+        </section>
+
+        <!-- ═════════ HISTORY ═════════ -->
+        <section class="view" data-view="history" aria-labelledby="t-history" hidden>
+          <header class="view-head">
+            <div>
+              <h1 id="t-history">Analysis history</h1>
+              <p class="lead" id="histLead">Every review you've analyzed, saved in this browser.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-ghost" id="exportBtn" type="button"><svg><use href="#i-download" /></svg>Export CSV</button>
+            </div>
+          </header>
+
+          <div class="card toolbar-card">
+            <div class="search-box">
+              <svg><use href="#i-search" /></svg>
+              <input id="histSearch" type="search" placeholder="Search reviews…" aria-label="Search reviews" autocomplete="off" />
+            </div>
+            <div class="chip-group" id="histFilters" role="group" aria-label="Filter by sentiment"></div>
+            <label class="select-wrap">
+              <span class="sr-only">Sort</span>
+              <select id="histSort">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="conf-high">Highest confidence</option>
+                <option value="conf-low">Lowest confidence</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="histBody"></div>
+        </section>
+
+        <!-- ═════════ SETTINGS ═════════ -->
+        <section class="view" data-view="settings" aria-labelledby="t-settings" hidden>
+          <header class="view-head">
+            <div>
+              <h1 id="t-settings">Settings</h1>
+              <p class="lead">Check the connection, manage your data and learn how ReviewSense works.</p>
+            </div>
+          </header>
+
+          <div class="set-stack">
+
+            <!-- Connection -->
+            <article class="card set-card">
+              <header class="set-head"><span class="set-ico blue"><svg><use href="#i-bolt" /></svg></span>
+                <div><h2>API connection</h2><p>Reviews are classified by the ReviewSense prediction service.</p></div></header>
+              <div class="conn-row">
+                <div class="conn-state" id="connState" data-status="checking">
+                  <span class="status-dot" data-status="checking" id="connDot"></span>
+                  <div><strong id="connTitle">Checking…</strong><small id="connMeta">Contacting the service</small></div>
+                </div>
+                <button class="btn btn-ghost" id="apiTest" type="button"><span class="btn-label"><svg><use href="#i-refresh" /></svg>Test connection</span><span class="btn-busy" aria-hidden="true"><span class="spinner dark"></span>Testing…</span></button>
+              </div>
+              <p class="test-out" id="apiTestOut" role="status"></p>
+            </article>
+
+            <!-- Data & privacy -->
+            <article class="card set-card">
+              <header class="set-head"><span class="set-ico green"><svg><use href="#i-shield" /></svg></span>
+                <div><h2>Your data &amp; privacy</h2><p id="dataSummary">No analyses stored yet.</p></div></header>
+              <div class="callout">
+                <svg><use href="#i-info" /></svg>
+                <p><strong>Your analysis history is stored locally in this browser.</strong> It is kept in your browser's local storage on this device only. It isn't synced to an account, isn't shared with other devices, and clearing your browser data will delete it.</p>
+              </div>
+              <ul class="plain-list">
+                <li>The text of a review is sent to the prediction API only to get its sentiment. ReviewSense's API code does not save submitted reviews.</li>
+                <li>Up to <span id="maxEntries">500</span> of your most recent analyses are kept.</li>
+                <li>Export a CSV copy any time if you want to keep a record.</li>
+              </ul>
+              <div class="btn-row">
+                <button class="btn btn-ghost" id="exportBtn2" type="button"><svg><use href="#i-download" /></svg>Export CSV</button>
+                <button class="btn btn-danger" id="clearAllBtn" type="button"><svg><use href="#i-trash" /></svg>Clear all history</button>
+              </div>
+            </article>
+
+            <!-- About -->
+            <article class="card set-card">
+              <header class="set-head"><span class="set-ico amber"><svg><use href="#i-info" /></svg></span>
+                <div><h2>About ReviewSense</h2><p>A small, transparent machine-learning model, not a black box.</p></div></header>
+              <div class="about-grid">
+                <section class="about-tile"><h3>TF-IDF</h3><p>Turns review text into numbers. Each word is weighted by how often it appears in a review versus across all reviews, so distinctive words such as "broken" count for more than common ones.</p></section>
+                <section class="about-tile"><h3>Logistic Regression</h3><p>A classic classifier that learns how strongly each word points to Positive, Neutral or Negative. It outputs a probability for each class; the top one becomes the label and its probability is the confidence you see.</p></section>
+                <section class="about-tile"><h3>FastAPI</h3><p>The Python web framework that serves the model. The app sends your review to a <code>/predict</code> endpoint, which cleans the text, runs it through the model and returns the sentiment and confidence as JSON.</p></section>
+              </div>
+              <p class="note-line"><strong>Good to know:</strong> confidence is the model's probability, not a guarantee. The model is trained on a compact review dataset, so sarcasm, mixed opinions and very short texts can fool it.</p>
+            </article>
+
+            <!-- Advanced -->
+            <details class="card adv" id="advanced">
+              <summary><span class="set-ico slate"><svg><use href="#i-gear" /></svg></span><span class="adv-title"><strong>Advanced settings</strong><small>Change the prediction endpoint</small></span><svg class="chev"><use href="#i-chevron" /></svg></summary>
+              <div class="adv-body">
+                <p class="muted small">Most people never need this. Only use an endpoint you trust: your reviews are sent to it.</p>
+                <label class="field-label" for="apiUrl">Custom endpoint URL</label>
+                <input class="field" id="apiUrl" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="Default endpoint in use" />
+                <ul class="rules small">
+                  <li>Must use <strong>HTTPS</strong> and end in <code>/predict</code>.</li>
+                  <li>Allowed hosts: this site, the default service, or <code>*.onrender.com</code>, <code>*.vercel.app</code>, <code>*.railway.app</code>, <code>*.fly.dev</code>, <code>*.hf.space</code>.</li>
+                  <li>No usernames, passwords, API keys or query strings in the URL.</li>
+                </ul>
+                <p class="muted small" id="apiSource"></p>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="apiSave" type="button">Save endpoint</button>
+                  <button class="btn btn-ghost" id="apiReset" type="button">Reset to default</button>
+                </div>
+                <p class="test-out" id="advOut" role="status"></p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <footer class="foot">Project by <strong>Samarth Talwar</strong> · Predictions come from a scikit-learn TF-IDF + Logistic Regression model.</footer>
+      </main>
     </div>
-  </div>
 
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- MOBILE OVERLAY                             -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- SIDEBAR                                    -->
-  <!-- ═══════════════════════════════════════════ -->
-  <aside class="sidebar" id="sidebar">
-    <!-- Logo -->
-    <div class="sidebar-logo">
-      <div class="logo-mark">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-          <path d="M11 2L20 7V15L11 20L2 15V7L11 2Z" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" />
-          <circle cx="11" cy="11" r="3" fill="url(#logoGrad)" />
-          <defs>
-            <linearGradient id="logoGrad" x1="2" y1="2" x2="20" y2="20">
-              <stop stop-color="#ff2d78" />
-              <stop offset="1" stop-color="#7c3aed" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <span class="logo-text">ReviewSense</span>
-    </div>
-
-    <!-- Nav Items -->
-    <nav class="sidebar-nav">
-      <div class="nav-section-label">WORKSPACE</div>
-      <a href="#" class="nav-item active" data-page="dashboard">
-        <span class="nav-icon">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <rect x="1" y="1" width="6" height="6" rx="1.5" />
-            <rect x="9" y="1" width="6" height="6" rx="1.5" />
-            <rect x="1" y="9" width="6" height="6" rx="1.5" />
-            <rect x="9" y="9" width="6" height="6" rx="1.5" />
-          </svg>
-        </span>
-        <span class="nav-label">Dashboard</span>
-        <span class="nav-badge">4</span>
-      </a>
-      <a href="#" class="nav-item" data-page="analyses">
-        <span class="nav-icon">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 12L5 8L8 10L11 5L14 7" />
-            <path d="M2 14H14" />
-          </svg>
-        </span>
-        <span class="nav-label">Analyses</span>
-      </a>
-      <a href="#" class="nav-item" data-page="integrations">
-        <span class="nav-icon">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="4" cy="8" r="2.5" />
-            <circle cx="12" cy="4" r="2.5" />
-            <circle cx="12" cy="12" r="2.5" />
-            <path d="M6.5 8H9.5M6.5 6.5L9.5 4.5M6.5 9.5L9.5 11.5" />
-          </svg>
-        </span>
-        <span class="nav-label">Integrations</span>
-      </a>
-
-      <div class="nav-section-label" style="margin-top:24px;">INSIGHTS</div>
-      <a href="#" class="nav-item" data-page="reports">
-        <span class="nav-icon">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="2" y="2" width="12" height="12" rx="2" />
-            <path d="M5 6H11M5 8H9M5 10H7" />
-          </svg>
-        </span>
-        <span class="nav-label">Reports</span>
-      </a>
-      <a href="#" class="nav-item" data-page="settings">
-        <span class="nav-icon">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="8" cy="8" r="2.5" />
-            <path
-              d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.4 4.4M11.6 11.6L12.6 12.6M3.4 12.6L4.4 11.6M11.6 4.4L12.6 3.4" />
-          </svg>
-        </span>
-        <span class="nav-label">Settings</span>
-      </a>
-      <a href="#" class="nav-item" data-page="support">
-        <span class="nav-icon">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="8" cy="8" r="6" />
-            <path d="M6.5 6.5C6.5 5.7 7.2 5 8 5C8.8 5 9.5 5.7 9.5 6.5C9.5 7.3 8.8 8 8 8V9.5" />
-            <circle cx="8" cy="11.5" r="0.5" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="nav-label">Support</span>
-      </a>
+    <!-- ═════════ MOBILE TAB BAR ═════════ -->
+    <nav class="tabbar" aria-label="Primary mobile">
+      <a href="#/dashboard" data-nav="dashboard"><svg><use href="#i-grid" /></svg><span>Home</span></a>
+      <a href="#/history" data-nav="history"><svg><use href="#i-clock" /></svg><span>History</span></a>
+      <a href="#/analyze" data-nav="analyze" class="tab-fab" aria-label="Analyze"><span class="fab"><svg><use href="#i-spark" /></svg></span><span>Analyze</span></a>
+      <a href="#/analytics" data-nav="analytics"><svg><use href="#i-chart" /></svg><span>Analytics</span></a>
+      <a href="#/settings" data-nav="settings"><svg><use href="#i-gear" /></svg><span>Settings</span></a>
     </nav>
-
-    <!-- Upgrade Card -->
-    <div class="upgrade-card">
-      <div class="upgrade-glow"></div>
-      <div class="upgrade-icon">⚡</div>
-      <div class="upgrade-title">Upgrade to Pro</div>
-      <div class="upgrade-desc">Unlock unlimited analyses & team features</div>
-      <button class="upgrade-btn">Go Pro</button>
-    </div>
-  </aside>
-
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- MAIN CONTENT                               -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="main-wrapper">
-
-    <!-- TOP NAVBAR -->
-    <header class="navbar">
-      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="navbar-search">
-        <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"
-          stroke-width="1.5">
-          <circle cx="6" cy="6" r="4.5" />
-          <path d="M9.5 9.5L13 13" />
-        </svg>
-        <input type="text" placeholder="Search reviews, analyses…" />
-        <kbd>⌘K</kbd>
-      </div>
-
-      <div class="navbar-actions">
-        <button class="nav-action-btn" aria-label="Notifications">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6V9L2 11H14L12.5 9V6C12.5 3.5 10.5 1.5 8 1.5Z" />
-            <path d="M6.5 11C6.5 11.8 7.2 12.5 8 12.5C8.8 12.5 9.5 11.8 9.5 11" />
-          </svg>
-          <span class="notif-dot"></span>
-        </button>
-        <button class="nav-action-btn" aria-label="Messages">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 3H14C14.6 3 15 3.4 15 4V10C15 10.6 14.6 11 14 11H4L1 14V4C1 3.4 1.4 3 2 3Z" />
-          </svg>
-        </button>
-        <div class="nav-divider"></div>
-        <div class="user-avatar">
-          <div class="avatar-ring"></div>
-          <div class="avatar-inner">S</div>
-        </div>
-      </div>
-    </header>
-
-    <!-- MAIN CONTENT AREA -->
-    <main class="content-area">
-
-      <!-- PAGE HEADER -->
-      <div class="page-header">
-        <div class="page-header-left">
-          <div class="page-eyebrow">AI Sentiment Engine</div>
-          <h1 class="page-title">Dashboard</h1>
-          <p class="page-subtitle">Real-time review analysis powered by deep language intelligence</p>
-        </div>
-        <div class="page-header-right">
-          <div class="live-indicator">
-            <span class="live-dot"></span>
-            <span>Live</span>
-          </div>
-          <button class="btn-secondary">Export Report</button>
-        </div>
-      </div>
-
-      <!-- STAT CARDS ROW -->
-      <div class="stat-cards-grid">
-        <div class="stat-card" data-index="0">
-          <div class="stat-card-glow"></div>
-          <div class="stat-card-header">
-            <span class="stat-label">Total Analyses</span>
-            <div class="stat-icon-wrap positive">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2 10L5 6L8 8L12 3" />
-              </svg>
-            </div>
-          </div>
-          <div class="stat-value" id="totalAnalyses">00</div>
-          <div class="stat-change neutral" id="totalAnalysesTrend">Waiting for data</div>
-        </div>
-        <div class="stat-card" data-index="1">
-          <div class="stat-card-glow negative-glow"></div>
-          <div class="stat-card-header">
-            <span class="stat-label">Positive Rate</span>
-            <div class="stat-icon-wrap positive">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="7" cy="7" r="5.5" />
-                <path d="M4.5 8.5C5 9.5 6 10 7 10C8 10 9 9.5 9.5 8.5" />
-                <circle cx="5" cy="5.5" r="0.8" fill="currentColor" />
-                <circle cx="9" cy="5.5" r="0.8" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
-          <div class="stat-value pink-val" id="positiveRate">0%</div>
-          <div class="stat-change neutral" id="positiveRateTrend">Waiting for data</div>
-        </div>
-        <div class="stat-card" data-index="2">
-          <div class="stat-card-glow purple-glow"></div>
-          <div class="stat-card-header">
-            <span class="stat-label">Avg Confidence</span>
-            <div class="stat-icon-wrap purple">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M7 1L8.5 5H13L9.5 7.5L11 12L7 9.5L3 12L4.5 7.5L1 5H5.5L7 1Z" />
-              </svg>
-            </div>
-          </div>
-          <div class="stat-value purple-val" id="avgConfidence">0%</div>
-          <div class="stat-change neutral" id="avgConfidenceTrend">Waiting for data</div>
-        </div>
-        <div class="stat-card" data-index="3">
-          <div class="stat-card-glow blue-glow"></div>
-          <div class="stat-card-header">
-            <span class="stat-label">Reviews Today</span>
-            <div class="stat-icon-wrap blue">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="1" y="2" width="12" height="10" rx="1.5" />
-                <path d="M4 6H10M4 8.5H7" />
-              </svg>
-            </div>
-          </div>
-          <div class="stat-value blue-val" id="reviewsToday">00</div>
-          <div class="stat-change neutral" id="reviewsTodayTrend">Waiting for data</div>
-        </div>
-      </div>
-
-      <!-- MIDDLE SECTION: Input + Confidence -->
-      <div class="middle-grid">
-
-        <!-- REVIEW INPUT PANEL -->
-        <div class="glass-card input-panel">
-          <div class="card-float-bg"></div>
-          <div class="input-panel-header">
-            <div>
-              <div class="card-eyebrow">NEURAL ANALYSIS</div>
-              <h2 class="card-title">AI Review Input</h2>
-            </div>
-            <button class="icon-btn" title="Upload file">
-              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M7.5 10V2M4 5L7.5 2L11 5" />
-                <path d="M2 11V12.5C2 13.1 2.4 13.5 3 13.5H12C12.6 13.5 13 13.1 13 12.5V11" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Sample chips -->
-          <div class="sample-chips">
-            <div class="chips-label">Try a sample:</div>
-            <div class="chips-row">
-              <button class="chip" data-sentiment="positive"
-                data-text="Love this product! Absolutely amazing quality and super fast delivery. Will definitely buy again!">Love
-                this product! 😍</button>
-              <button class="chip" data-sentiment="negative"
-                data-text="Worst purchase ever. Complete waste of money. Broke after two days and support was useless.">Worst
-                purchase ever 💢</button>
-              <button class="chip" data-sentiment="neutral"
-                data-text="It's okay I guess. Nothing special but does the job. Average experience overall.">It's okay
-                🤷</button>
-              <button class="chip" data-sentiment="positive"
-                data-text="Fast delivery! Arrived next day, packaging was great. Product looks exactly like the photos.">Fast
-                delivery! 🚀</button>
-            </div>
-          </div>
-
-          <div class="textarea-container">
-            <div class="textarea-glow"></div>
-            <textarea id="reviewInput" placeholder="Paste or type your review here…" maxlength="1000"></textarea>
-          </div>
-          <div class="textarea-footer">
-            <span class="char-counter"><span id="charCount">0</span> / 1000</span>
-            <span class="textarea-hint">Press Ctrl+Enter to analyze</span>
-          </div>
-
-          <button class="analyze-btn" id="analyzeBtn">
-            <span class="btn-shine"></span>
-            <span class="btn-content">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M8 1L9.5 6H15L10.5 9L12 14L8 11L4 14L5.5 9L1 6H6.5L8 1Z" />
-              </svg>
-              Analyze Sentiment
-            </span>
-            <span class="btn-loading" id="btnLoading">
-              <span class="spinner"></span>
-              Analyzing…
-            </span>
-          </button>
-        </div>
-
-        <!-- RIGHT COLUMN: Confidence + Mini Chart -->
-        <div class="right-col">
-
-          <!-- Confidence Ring -->
-          <div class="glass-card confidence-card">
-            <div class="card-eyebrow">CONFIDENCE SCORE</div>
-            <div class="confidence-ring-wrap">
-              <svg class="ring-svg" viewBox="0 0 120 120">
-                <circle class="ring-bg" cx="60" cy="60" r="50" fill="none" stroke-width="8" />
-                <circle class="ring-progress" id="confidenceRing" cx="60" cy="60" r="50" fill="none" stroke-width="8"
-                  stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" transform="rotate(-90 60 60)" />
-                <defs>
-                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ff2d78" />
-                    <stop offset="100%" stop-color="#7c3aed" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div class="ring-center">
-                <div class="ring-pct" id="confidencePct">0%</div>
-                <div class="ring-label">Confidence</div>
-              </div>
-            </div>
-            <div class="confidence-bars">
-              <div class="conf-row">
-                <span>Positive</span>
-                <div class="conf-bar-track">
-                  <div class="conf-bar-fill positive-fill" id="posBar" style="width:0%"></div>
-                </div>
-                <span class="conf-pct" id="posPct">—</span>
-              </div>
-              <div class="conf-row">
-                <span>Negative</span>
-                <div class="conf-bar-track">
-                  <div class="conf-bar-fill negative-fill" id="negBar" style="width:0%"></div>
-                </div>
-                <span class="conf-pct" id="negPct">—</span>
-              </div>
-              <div class="conf-row">
-                <span>Neutral</span>
-                <div class="conf-bar-track">
-                  <div class="conf-bar-fill neutral-fill" id="neutBar" style="width:0%"></div>
-                </div>
-                <span class="conf-pct" id="neutPct">—</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sentiment Result -->
-          <div class="glass-card result-card" id="resultCard">
-            <div class="card-eyebrow">ANALYSIS RESULT</div>
-            <div class="result-placeholder" id="resultPlaceholder">
-              <div class="placeholder-glow"></div>
-              <div class="placeholder-icon-wrap">
-                <svg class="placeholder-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5">
-                  <circle cx="12" cy="12" r="9" stroke-dasharray="4 4" class="scanning-circle" />
-                  <path
-                    d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
-                    opacity="0.2" />
-                  <path d="M12 8V12L15 15" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div class="placeholder-title">No analysis yet</div>
-              <div class="placeholder-desc">Waiting for AI review input</div>
-            </div>
-            <div class="result-content hidden" id="resultContent">
-              <div class="result-sentiment" id="resultSentiment"></div>
-              <div class="result-summary" id="resultSummary"></div>
-              <div class="result-tags" id="resultTags"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- BOTTOM SECTION: Chart + History -->
-      <div class="bottom-grid">
-
-        <!-- ANALYTICS CHART -->
-        <div class="glass-card chart-card">
-          <div class="chart-card-glow"></div>
-          <div class="chart-header">
-            <div>
-              <div class="card-eyebrow">WEEKLY OVERVIEW</div>
-              <h3 class="card-title-sm">Sentiment Trends</h3>
-            </div>
-            <div class="chart-legend">
-              <span class="legend-dot positive-dot"></span><span>Positive</span>
-              <span class="legend-dot negative-dot"></span><span>Negative</span>
-              <span class="legend-dot neutral-dot"></span><span>Neutral</span>
-            </div>
-          </div>
-          <div class="chart-area">
-            <canvas id="sentimentChart"></canvas>
-          </div>
-        </div>
-
-        <!-- REVIEW HISTORY -->
-        <div class="glass-card history-card">
-          <div class="history-header">
-            <div>
-              <div class="card-eyebrow">ACTIVITY LOG</div>
-              <h3 class="card-title-sm">Recent Reviews</h3>
-            </div>
-            <button class="btn-ghost">View All</button>
-          </div>
-          <div class="history-list" id="historyList">
-            <div class="history-empty" id="historyEmpty">
-              <div class="empty-icon-wrap">
-                <svg class="empty-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path
-                    d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15"
-                    stroke-linecap="round" />
-                  <rect x="9" y="3" width="6" height="4" rx="1" stroke-linecap="round" />
-                  <path d="M9 12H15M9 16H13" stroke-linecap="round" />
-                </svg>
-              </div>
-              <div class="empty-title">History Empty</div>
-              <div class="empty-desc">Your analyses will appear here</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-      <div class="footer-divider"></div>
-      <div class="footer-content">
-        <p class="footer-text">Project by <span class="footer-name">Samarth Talwar</span></p>
-      </div>
-    </footer>
   </div>
 
-  <!-- TOAST NOTIFICATION CONTAINER -->
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="tooltip" id="tooltip" role="presentation"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog class="confirm" id="confirmDlg">
+    <form method="dialog">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmText" class="muted"></p>
+      <div class="btn-row end">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-danger" value="ok" id="confirmOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
